@@ -4,6 +4,7 @@
 #   - Grafana ja sobe com a fonte de dados e o painel "API Gateway" (nada a configurar). Primeiro acesso: admin / admin
 #     (o Grafana pede para trocar a senha). Porta 3001.
 # O Prometheus entra na rede privada "gateway-backend" (a mesma do gateway; crie/redeploye a stack do gateway antes).
+# Os alertas saem pelo Alertmanager da stack monitoring-containers (rede "monitoring-containers"; suba aquela stack antes).
 # Em "content", cada cifrao aparece como $$ (o Compose le o $ como variavel).
 services:
   prometheus:
@@ -19,6 +20,7 @@ services:
     networks:
       - backend      # enxerga o gateway (8086) e os servicos
       - monitoring   # o Grafana consulta por aqui
+      - alertas      # envia os alertas ao Alertmanager da stack monitoring-containers (e-mail pelo n8n)
     volumes:
       - prometheus-data:/prometheus
     configs:
@@ -61,6 +63,14 @@ configs:
       global:
         scrape_interval: 15s
         evaluation_interval: 15s
+        external_labels:
+          origem: api-gateway
+      # Os alertas vao para o Alertmanager ja existente no staging (stack monitoring-containers),
+      # que os entrega ao n8n e dali por e-mail. Sem ele, os alertas so aparecem na aba Alerts e no Grafana.
+      alerting:
+        alertmanagers:
+          - static_configs:
+              - targets: ['monitoring-alertmanager:9093']
       rule_files:
         - /etc/prometheus/alerts.yml
       scrape_configs:
@@ -235,3 +245,6 @@ networks:
     name: gateway-backend
     external: true   # criada pela stack do gateway
   monitoring: {}
+  alertas:
+    name: monitoring-containers
+    external: true   # criada pela stack monitoring-containers (Alertmanager -> n8n -> e-mail)

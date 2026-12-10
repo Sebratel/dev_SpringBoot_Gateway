@@ -42,7 +42,7 @@ Para mudar sem rebuild: `GATEWAY_RATE_LIMIT_RPS`, `GATEWAY_RATE_LIMIT_BURST`, `G
   (instancias e servicos no ar, requisicoes por consumidor/servico/instancia, erros 5xx, latencia p95, circuit breaker, heap e CPU).
 - **Alertas** (aba *Alerts* do Prometheus): gateway fora do ar, menos de 2 instancias, servico fora do ar, 5xx > 5%,
   p95 > 10 s, consumidor recebendo muito 4xx (limite/permissao), heap > 85%.
-- Falta: **Alertmanager** (envio por e-mail/Slack/Teams). Precisa de um destino e credencial; o Prometheus ja avalia as regras.
+- **Envio:** o Prometheus manda os alertas ao Alertmanager da stack `monitoring-containers` (rede `monitoring-containers`), que entrega ao n8n e dali por e-mail, com o rotulo `origem=api-gateway`.
 
 ## Rastreamento
 O gateway cria/continua o `traceparent` (W3C) e o repassa; os servicos gravam `[traceId,requestId]` em cada linha de log.
