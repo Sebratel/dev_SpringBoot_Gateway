@@ -20,7 +20,7 @@ Cada sistema/time ganha **um consumidor** com:
 | `enabled: false` | bloqueia na hora, sem apagar |
 
 O gateway passa a registrar o consumidor em **tudo**: no log (`ACCESS ... user=`), no cabecalho `X-Consumer` enviado ao
-servico, na metrica `gateway_consumer_requests_total{consumer,status}` (Grafana: "Requisicoes por segundo, por consumidor")
+servico, na metrica `gateway_consumer_requests_total{consumer,status}` (tela do `monitor-service`, quadro "Consumidores")
 e na chave do limite de taxa (compartilhado entre as instancias, no nginx).
 
 Autorizacao por regra de negocio continua sendo de cada aplicacao. `allowed-routes` e so privilegio minimo: "este sistema
@@ -34,7 +34,7 @@ sem restricao. Nada muda para quem ainda nao migrou.
    Agrupe por IP: cada grupo e um sistema. Ate isso, use a proposta abaixo (por familia de rota).
 2. **Criar os consumidores** (comando abaixo), um por sistema.
 3. **Entregar a credencial** a cada dono, por canal seguro, e pedir a troca do `admin` pela credencial nova.
-4. **Acompanhar** no Grafana a linha `legacy-admin` cair. Quando chegar a zero por 1 semana, remover `SECURITY_USER` e
+4. **Acompanhar** na tela do `monitor-service` (quadro "Consumidores") a linha `legacy-admin` cair. Quando chegar a zero por 1 semana, remover `SECURITY_USER` e
    `SECURITY_PASS` da stack: o `admin` deixa de existir.
 5. **Limitar**: com cada sistema identificado, ajustar `rate-limit` e `allowed-routes` ao uso real.
 

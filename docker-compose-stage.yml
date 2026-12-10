@@ -139,5 +139,5 @@ networks:
     external: true
   backend:
     name: gateway-backend
-    external: true   # rede compartilhada com os 6 servicos e com o monitoramento; NAO e criada por esta stack.
+    external: true   # rede compartilhada com os 6 servicos e com o monitor-service; NAO e criada por esta stack.
                      # Se nao existir no host: docker network create gateway-backend
