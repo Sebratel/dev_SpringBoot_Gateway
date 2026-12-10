@@ -29,7 +29,7 @@ continuam idênticas atrás do gateway. Parte da migração descrita em `Sebrate
 | Circuit breaker e retry | **Pendente.** O Resilience4j está no classpath, mas nenhuma rota usa; retry só faz sentido em `GET` idempotente |
 | Saúde agregada | **Parcial.** Health do gateway; não consulta os serviços |
 | Agregação do OpenAPI | **Pendente.** Cada serviço publica o seu; o gateway não junta |
-| Métricas e tracing | **Parcial.** Actuator/metrics; sem Prometheus nem OpenTelemetry |
+| Métricas e tracing | **Feito.** `/actuator/prometheus` na porta 8086 (privada); tela e alertas no `monitor-service` (`Sebratel/dev_SpringBoot_MonitorService`); `traceparent` W3C repassado |
 | Limite de tamanho de corpo | **Pendente** |
 | TLS | No NPM (fora deste repositório) |
 

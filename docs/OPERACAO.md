@@ -36,13 +36,17 @@ Calculo: pico por segundo x 1,3 = **60 req/s**; media por minuto do pior minuto 
 Para mudar sem rebuild: `GATEWAY_RATE_LIMIT_RPS`, `GATEWAY_RATE_LIMIT_BURST`, `GATEWAY_RETRIES`, `GATEWAY_MAX_BODY_SIZE`
 (gateway) e o texto do nginx na propria `docker-compose-stage.yml` (`rate=20r/s`, `burst=150`, `client_max_body_size`).
 
-## Metricas e alertas (stack `api-gateway-monitoring`)
-- **Prometheus** coleta a cada 15 s as instancias do gateway (porta `8086`, nao publicada) e os 6 servicos; retencao 30 dias.
-- **Grafana** (porta `3001`; primeiro acesso `admin`/`admin`, o Grafana pede a troca): painel **API Gateway** ja provisionado
-  (instancias e servicos no ar, requisicoes por consumidor/servico/instancia, erros 5xx, latencia p95, circuit breaker, heap e CPU).
-- **Alertas** (aba *Alerts* do Prometheus): gateway fora do ar, menos de 2 instancias, servico fora do ar, 5xx > 5%,
-  p95 > 10 s, consumidor recebendo muito 4xx (limite/permissao), heap > 85%.
-- Falta: **Alertmanager** (envio por e-mail/Slack/Teams). Precisa de um destino e credencial; o Prometheus ja avalia as regras.
+## Metricas e alertas (servico `monitor-service`)
+O gateway **nao tem mais stack propria de Prometheus/Grafana**: a Sebratel ja tem um Grafana, e a tela de monitoria do
+gateway e dos servicos e o `monitor-service` (repositorio `Sebratel/dev_SpringBoot_MonitorService`).
+- **Coleta:** a cada 15 s o `monitor-service` le `/actuator/prometheus` e `/actuator/health` de cada instancia do gateway
+  (porta `8086`, nao publicada; instancias descobertas pelo DNS `api-gateway`) e dos 6 servicos, pela rede `gateway-backend`.
+  Nada mudou no gateway nem nos servicos: as metricas continuam expostas como antes.
+- **Tela** (login Basic da stack do `monitor-service`): instancias e servicos no ar, requisicoes por consumidor/instancia,
+  erros 5xx, latencia p95 (sem as rotas `slow-*`), circuit breakers abertos, heap e CPU, com historico das ultimas 6 h.
+- **Alertas:** as mesmas regras de antes (gateway fora do ar, menos de 2 instancias, servico fora do ar, 5xx > 5%, p95 > 10 s,
+  consumidor recebendo muito 4xx, heap > 85%) mais circuito aberto. Saem pelo Alertmanager da stack `monitoring-containers`
+  (n8n -> e-mail), com o rotulo `origem=api-gateway`.
 
 ## Rastreamento
 O gateway cria/continua o `traceparent` (W3C) e o repassa; os servicos gravam `[traceId,requestId]` em cada linha de log.
