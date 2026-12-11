@@ -2,7 +2,7 @@
 # Ativado no stage com SPRING_PROFILES_ACTIVE=staging,vault. Sem o perfil (dev local e testes), nada muda.
 #
 # Segredos lidos de secret/api-gateway/staging (KV v2); cada chave vira uma propriedade com o proprio nome:
-#   SECURITY_USER, SECURITY_PASS, GATEWAY_CONSUMERS_B64
+#   SECURITY_USER, SECURITY_PASS, GATEWAY_CONSUMERS_B64, N8N_PAINEL_TOKEN
 # As variaveis de ambiente continuam valendo como fallback quando a chave nao existe no Vault.
 #
 # Unica credencial que ainda vive no Portainer: o AppRole (VAULT_ROLE_ID / VAULT_SECRET_ID), que so le este caminho.
