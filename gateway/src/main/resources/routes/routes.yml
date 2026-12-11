@@ -12,6 +12,8 @@ gateway:
     radius: ${RADIUS_URL:http://radius-service:8104}
     estoque: ${ESTOQUE_URL:http://estoque-service:8105}
     pessoas: ${PESSOAS_URL:http://pessoas-service:8106}
+    # n8n (automacoes): destino externo, so para as rotas /api/v1/ouvidoria/* abaixo
+    n8n: ${N8N_URL:https://n8n-staging.sebratel.net.br}
 spring:
   cloud:
     gateway:
@@ -290,3 +292,15 @@ spring:
                       factor: 2
               predicates:
                 - Path=/api/v1/employee/get-cpf-by-contract,/api/v1/employee/get-person-id-by-email,/api/v1/employee/get-person-name-by-cpf,/api/v1/employee/get-user-by-token,/api/v1/employee/is-corporativo
+            # --- Painel da Ouvidoria (n8n): o painel chama o gateway; o gateway chama o webhook do n8n ---
+            # /api/v1/ouvidoria/{relatorio,saidas,config} -> /webhook/ouvidoria-painel-{relatorio,saidas,config}.
+            # O token do webhook (header x-painel-token) vive no Vault (N8N_PAINEL_TOKEN), nao no painel.
+            # Nao e rota de servico (id sem svc-): fica fora do manifesto do BFF e das politicas de resiliencia.
+            - id: n8n-ouvidoria-painel
+              uri: ${gateway.upstreams.n8n}
+              order: 10
+              predicates:
+                - Path=/api/v1/ouvidoria/relatorio,/api/v1/ouvidoria/saidas,/api/v1/ouvidoria/config
+              filters:
+                - RewritePath=/api/v1/ouvidoria/(?<segmento>.*), /webhook/ouvidoria-painel-$\{segmento}
+                - SetRequestHeader=x-painel-token, ${N8N_PAINEL_TOKEN:nao-configurado}

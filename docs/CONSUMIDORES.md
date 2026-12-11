@@ -48,6 +48,7 @@ sem restricao. Nada muda para quem ainda nao migrou.
 | `radius-relatorios` | `GET radius/duplicate-calling-stations`, `GET radius/duplicate-prefixes` | so leitura |
 | `comercial-relatorios` | `GET relatorios/clientes-nomes-duplicados` | so leitura |
 | `splitters-alertas` | `POST splitters/alertas-protocolo-pendente` (122), `GET splitters/solicitacoes/cliente/*` | leitura |
+| `ouvidoria-painel` | `GET ouvidoria/relatorio`, `GET ouvidoria/saidas`, `GET ouvidoria/config`, `POST ouvidoria/config` | painel da Ouvidoria; rotas do n8n (ver abaixo) |
 
 ## Criar um consumidor
 O comando gera a senha **uma vez** e a entrada do cadastro (so o hash). Nada fica gravado em disco.
@@ -75,3 +76,11 @@ docker run --rm --entrypoint java ghcr.io/sebratel/api-gateway:staging \
 - Senha de consumidor so existe na mao de quem a usa. Perdeu: crie outra e bloqueie a antiga (`enabled: false`).
 - Credencial com `expires` forca a renovacao (recomendado: no maximo 12 meses).
 - Basic so deve trafegar por HTTPS (o NPM termina o TLS; a porta 8082/8094 em HTTP e para uso interno).
+
+## Rotas do n8n (painel da Ouvidoria)
+`/api/v1/ouvidoria/{relatorio,saidas,config}` nao vao a um microsservico: o gateway as repassa aos webhooks do n8n
+(`/webhook/ouvidoria-painel-{relatorio,saidas,config}`) e acrescenta o cabecalho `x-painel-token` com o token do workflow, guardado
+no Vault na chave `N8N_PAINEL_TOKEN` (o painel nao conhece mais o token). O destino e `N8N_URL` (padrao: n8n de staging).
+A rota (`n8n-ouvidoria-painel`) nao tem prefixo `svc-`: fica fora do manifesto do BFF e das politicas de resiliencia.
+O painel chama o gateway pelo nginx dele com a credencial do consumidor `ouvidoria-painel` (usuario e senha na stack do painel).
+
