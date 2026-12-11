@@ -22,3 +22,11 @@ consumers:
     allowed-routes:
       - "GET /api/v1/employee/is-corporativo"
       - "GET /api/v1/employee/get-person-id-by-email"
+  - name: n8n-isa
+    username: n8n-isa
+    password-hash: "{bcrypt}$2y$10$EXEMPLO-troque-pelo-hash-gerado-pelo-comando-do-guia.........."
+    description: "n8n da ISA Comercial: le a configuracao publicada no Painel da ISA (a cada mensagem)"
+    rate-limit: {requests-per-second: 20, burst: 100}
+    allowed-routes:
+      - "GET /api/v1/isa/config"
+    expires: 2027-12-31

@@ -35,6 +35,7 @@ services:
       - RADIUS_URL=http://radius-service-stage:8104
       - ESTOQUE_URL=http://estoque-service-stage:8105
       - PESSOAS_URL=http://pessoas-service-stage:8106
+      - ISAPAINEL_URL=${ISAPAINEL_URL:-http://isa-painel-backend:3000}
       - GATEWAY_DEFAULT_RESPONSE_TIMEOUT=600s
       # Segredos (SECURITY_USER, SECURITY_PASS, GATEWAY_CONSUMERS_B64) NAO ficam mais aqui: o gateway le do Vault
       # (secret/api-gateway/staging) no boot, pelo perfil "vault". Ver docs/VAULT.md. Se o Vault estiver

@@ -49,6 +49,7 @@ sem restricao. Nada muda para quem ainda nao migrou.
 | `comercial-relatorios` | `GET relatorios/clientes-nomes-duplicados` | so leitura |
 | `splitters-alertas` | `POST splitters/alertas-protocolo-pendente` (122), `GET splitters/solicitacoes/cliente/*` | leitura |
 | `ouvidoria-painel` | `GET ouvidoria/relatorio`, `GET ouvidoria/saidas`, `GET ouvidoria/config`, `POST ouvidoria/config` | painel da Ouvidoria; rotas do n8n (ver abaixo) |
+| `n8n-isa` | `GET isa/config` | n8n da ISA Comercial: le a configuracao publicada no Painel da ISA (a cada mensagem) |
 
 ## Criar um consumidor
 O comando gera a senha **uma vez** e a entrada do cadastro (so o hash). Nada fica gravado em disco.
@@ -84,3 +85,8 @@ no Vault na chave `N8N_PAINEL_TOKEN` (o painel nao conhece mais o token). O dest
 A rota (`n8n-ouvidoria-painel`) nao tem prefixo `svc-`: fica fora do manifesto do BFF e das politicas de resiliencia.
 O painel chama o gateway pelo nginx dele com a credencial do consumidor `ouvidoria-painel` (usuario e senha na stack do painel).
 
+## Painel da ISA Comercial
+`/api/v1/isa/**` vai ao backend do painel (`dev_NestJS_IsaPainel`, stack `dev_nestjs_isapainel`, alias de rede `isa-painel-backend`,
+porta 3000 interna), destino `ISAPAINEL_URL`. As pessoas entram com o JWT do Google (o gateway repassa `X-User-Email`/`X-User-Name`;
+o papel gestor/aprovador e decidido pelo backend). O n8n entra como consumidor `n8n-isa`, limitado a `GET /api/v1/isa/config`.
+A rota (`ms-isa-painel`) nao tem prefixo `svc-`: fica fora do manifesto do BFF.
