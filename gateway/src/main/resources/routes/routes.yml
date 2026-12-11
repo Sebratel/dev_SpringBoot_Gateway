@@ -14,6 +14,8 @@ gateway:
     pessoas: ${PESSOAS_URL:http://pessoas-service:8106}
     # n8n (automacoes): destino externo, so para as rotas /api/v1/ouvidoria/* abaixo
     n8n: ${N8N_URL:https://n8n-staging.sebratel.net.br}
+    # Painel da ISA Comercial (dev_NestJS_IsaPainel): servico na rede gateway-backend, so /api/v1/isa/*
+    isapainel: ${ISAPAINEL_URL:http://isa-painel-backend:3000}
 spring:
   cloud:
     gateway:
@@ -304,3 +306,28 @@ spring:
               filters:
                 - RewritePath=/api/v1/ouvidoria/(?<segmento>.*), /webhook/ouvidoria-painel-$\{segmento}
                 - SetRequestHeader=x-painel-token, ${N8N_PAINEL_TOKEN:nao-configurado}
+            # --- Painel da ISA Comercial (dev_NestJS_IsaPainel) ---
+            # /api/v1/isa/** -> backend do painel. Usuarios entram com JWT do Google (o gateway repassa X-User-*);
+            # o n8n entra como consumidor Basic "n8n-isa" e so pode GET /api/v1/isa/config (allowed-routes).
+            # Nao e rota de servico do BFF (id "ms-", nao "svc-"): fica fora do manifesto e do teste de 6 servicos.
+            - id: ms-isa-painel
+              uri: ${gateway.upstreams.isapainel}
+              order: 10
+              predicates:
+                - Path=/api/v1/isa/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: isapainel
+                    fallbackUri: forward:/fallback/isapainel
+                    statusCodes: 502,503,504
+                - name: Retry
+                  args:
+                    retries: ${GATEWAY_RETRIES:2}
+                    methods: GET
+                    statuses: BAD_GATEWAY,SERVICE_UNAVAILABLE
+                    exceptions: java.io.IOException
+                    backoff:
+                      firstBackoff: 100ms
+                      maxBackoff: 1000ms
+                      factor: 2
