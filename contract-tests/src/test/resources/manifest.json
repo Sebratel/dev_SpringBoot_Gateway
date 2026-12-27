@@ -1711,6 +1711,1036 @@
   "headers" : [ ],
   "body" : null
 }, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/massivas/abrir-evento",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaController#abrirEvento",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ "Idempotency-Key", "X-Splitters-User", "X-Splitters-Admin" ],
+  "body" : "AbrirEventoInputDTO"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/massivas/abrir-evento/{chave}",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaController#situacaoDaAbertura",
+  "pathVariables" : [ "chave" ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/massivas/finalizar",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaController#finalizar",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "FinalizarMassivaInputDTO"
+}, {
+  "method" : "PATCH",
+  "path" : "/api/v1/splitters/massivas/{protocol}/previsao",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaController#atualizarPrevisao",
+  "pathVariables" : [ "protocol" ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "PrevisaoInputDTO"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/autoisp/eventos",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "IntegracoesController#eventos",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/cancellations/active-base",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "ClientesController#baseAtiva",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "force",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/cancellations/by-splitter",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "ClientesController#doSplitter",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "force",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "title",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "start",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "eventAt",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "windowDays",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/cancellations/massiva-impact",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "ClientesController#aposMassivas",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "force",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "start",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "windowDays",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/cancellations/summary",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "ClientesController#resumo",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "start",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "force",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/clientes/{cliente}/patrimonios",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "ClientesController#patrimonios",
+  "pathVariables" : [ "cliente" ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/clientes/{conexao}",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "ClientesController#cliente",
+  "pathVariables" : [ "conexao" ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/equipamentos/overview",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "ClientesController#equipamentos",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/eventos/massiva/{protocolo}/clientes-excluidos",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#excluidos",
+  "pathVariables" : [ "protocolo" ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/geocode/reverso",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "IntegracoesController#endereco",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "lat",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "lng",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/geogrid/clientes/{cliente}",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "IntegracoesController#cliente",
+  "pathVariables" : [ "cliente" ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/geogrid/clientesAtendimentos",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "IntegracoesController#atendimentos",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "nomes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "pagina",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "registrosPorPagina",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/geogrid/equipamentos/{equipamento}/portas",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "IntegracoesController#portas",
+  "pathVariables" : [ "equipamento" ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/intelligence/maintenance-by-splitter",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#manutencoes",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "start",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "end",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "catalogs",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "splitterCodes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "limit",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/clientes-em-evento",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#clientesEmEvento",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/clientes-excluidos",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#registrarExcluidos",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/massiva/connections",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#conexoes",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "apCode",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "slot",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "port",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "splitterCodes",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/connections/batch",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#conexoesEmLote",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/connections/batch-summary",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#resumoEmLote",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/history/affected-clients-signal",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#sinalDosAfetados",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/history/affected-signal-progress",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#progresso",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/massiva/history/affected-verifications",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#verificacoes",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "limit",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/history/day-shift-recurrence",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#recorrencia",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/massiva/history/list",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#listar",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "status",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "startDate",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "endDate",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "limit",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/massiva/history/mttd-mttr-kpis",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#tempoMedio",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "months",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/massiva/history/open-filter-splitter-codes",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#splittersDoFiltro",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "protocols",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "apCodes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "ticketSplitterCodes",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/massiva/history/open-splitter-codes",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#splittersComMassivaAberta",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/history/period-links",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#splittersPorMassiva",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/history/period-rollup",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#totaisDoPeriodo",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/massiva/history/splitter-stats",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#estatisticas",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "splitterCodes",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/history/update-classification",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#classificar",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ "X-Splitters-User" ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/history/verify-affected-clients",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#verificarAfetados",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ "X-Splitters-User" ],
+  "body" : "JsonNode"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/massiva/routes",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#rotas",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/splitter-guard/check",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#verificarTrava",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ "X-Splitters-Admin" ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/splitter-guard/release",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#liberar",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massiva/splitter-guard/reserve",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#reservar",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ "X-Splitters-Admin", "X-Splitters-User" ],
+  "body" : "JsonNode"
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/massivas/hsm",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "MassivaLeituraController#dispararHsm",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/olts",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#olts",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/onu-diagnostics/batch",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "OnuController#emLote",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "JsonNode"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/onu-diagnostics/by-model",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "OnuController#porModelo",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "force",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/onu-diagnostics/by-username/{username}",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "OnuController#porUsuario",
+  "pathVariables" : [ "username" ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/onu-diagnostics/recent-changes",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "OnuController#mudancas",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "force",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/onu-diagnostics/summary",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "OnuController#resumoDaRede",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "force",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/onu-diagnostics/summary-by-splitter",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "OnuController#porSplitter",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "force",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#splitters",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "search",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "olts",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "primarySplitters",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "streets",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "cities",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "condominiums",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "blocks",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "localKind",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "oltSlot",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "oltPort",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "withOpenMassiva",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "openMassivaSplitterCodes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "withMaintenance",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "maintenanceSplitterCodes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "signalLevelActive",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "signalLevelSplitterCodes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "corporateClients",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "statuses",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "page",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "limit",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters-by-code",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#porCodigo",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "code",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/access-points",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#pontosDeAcesso",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/condo-redistribution",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#redistribuicao",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/connections",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#conexoes",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "code",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/filter-options",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#opcoesDeFiltro",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/intelligence-batch",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#tendenciasEMassivas",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "codes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "from",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "to",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/neighbors",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#vizinhos",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "code",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "radius",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/neighbors-routed",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#vizinhosRoteados",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "code",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "straightRadius",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/operational-priority",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#prioridade",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "search",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "olts",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "primarySplitters",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "streets",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "cities",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "condominiums",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "blocks",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "localKind",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "oltSlot",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "oltPort",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "withOpenMassiva",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "openMassivaSplitterCodes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "withMaintenance",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "maintenanceSplitterCodes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "signalLevelActive",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "signalLevelSplitterCodes",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "corporateClients",
+    "type" : "String",
+    "required" : false
+  }, {
+    "name" : "statuses",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/primarios",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "CatalogoController#primarios",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "POST",
+  "path" : "/api/v1/splitters/painel/splitters/rotas-por-pppoe",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : false,
+  "handler" : "IntegracoesController#rotasPorPppoe",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : "RotaPorPppoeInputDTO"
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/splitters/trends",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "MassivaLeituraController#tendencias",
+  "pathVariables" : [ ],
+  "queryParams" : [ {
+    "name" : "codes",
+    "type" : "String",
+    "required" : false
+  } ],
+  "headers" : [ ],
+  "body" : null
+}, {
+  "method" : "GET",
+  "path" : "/api/v1/splitters/painel/stats",
+  "service" : "splitters",
+  "auth" : "authenticated",
+  "safe" : true,
+  "handler" : "ClientesController#numerosDaRede",
+  "pathVariables" : [ ],
+  "queryParams" : [ ],
+  "headers" : [ ],
+  "body" : null
+}, {
   "method" : "GET",
   "path" : "/api/v1/splitters/recuperarToken",
   "service" : "splitters",
