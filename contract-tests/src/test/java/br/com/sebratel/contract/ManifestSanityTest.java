@@ -22,7 +22,7 @@ class ManifestSanityTest {
 
     @Test
     void hasAllRoutes() {
-        assertEquals(167, routes.size());
+        assertEquals(229, routes.size());
     }
 
     @Test
@@ -38,7 +38,7 @@ class ManifestSanityTest {
         Map<String, Long> perService = routes.stream()
                 .collect(Collectors.groupingBy(Route::service, Collectors.counting()));
         assertEquals(Map.of("massivas", 86L, "comercial", 45L, "radius", 14L,
-                "estoque", 8L, "splitters", 9L, "pessoas", 5L), perService);
+                "estoque", 8L, "splitters", 71L, "pessoas", 5L), perService);
     }
 
     @Test
